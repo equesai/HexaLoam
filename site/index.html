@@ -203,7 +203,7 @@
             "@type": "HowToStep",
             "position": 3,
             "name": "Simulate the 18-DOF XML in MATLAB",
-            "text": "Copy simulation/cad-export/ to a writable working folder and run smimport('Full_Robot_Assembly.xml') in MATLAB R2025b with Simscape Multibody, then verify the 18 revolute joints and trace the 29 additional 6-DOF connections.",
+            "text": "Copy simulation/cad-export/ to a writable working folder and run smimport('Full_Robot_Assembly.xml') in MATLAB R2025b with Simscape Multibody, then verify the 18 revolute joints (three per leg) and that there are no 6-DOF joints.",
             "url": "https://equesai.github.io/HexaLoam/#simulation"
           }
         ]
@@ -249,7 +249,7 @@
             "name": "Can MATLAB simulate HexaLoam?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The repository includes a Simscape Multibody XML export with seven STEP files, a single-leg static study, a gait-trajectory replay and a URDF for importrobot. The Simscape import compiles in MATLAB R2025b but still has 29 extra 6-DOF joints from missing CAD mates (tools/check_cad_mates.py explains them), so use the URDF as the clean 18-joint kinematic model."
+              "text": "Yes. The repository includes a Simscape Multibody XML export with seven STEP files, a single-leg static study, a gait-trajectory replay and a URDF for importrobot. The Simscape import compiles and simulates in MATLAB R2025b with 18 revolute joints and no 6-DOF joints; joint axes, limits and dynamics are not yet validated against hardware."
             }
           },
           {
@@ -513,7 +513,7 @@
           <div class="sim-card">
             <h3 class="sim-card-title">MATLAB and Simscape Analysis</h3>
             <p>
-              The assembly XML and seven STEP files imported and compiled in MATLAB R2025b with Simscape Multibody. The model contains 18 revolute joint blocks and 29 additional 6-DOF joint blocks. Trace those free connections and verify each hinge axis before using the model to estimate torque or walking speed. The extra joints come from missing CAD mates (11 of 36 servos have none; run tools/check_cad_mates.py). Until the CAD is fixed and re-exported, use simulation/urdf/hexaloam.urdf as the clean 18-joint kinematic model.
+              The assembly XML and seven STEP files import, compile and simulate in MATLAB R2025b with Simscape Multibody. The model has 18 revolute joint blocks and no 6-DOF joint blocks: three revolute joints in series per leg. The XML was repaired by adding weld constraints where SOLIDWORKS mates were missing; the SOLIDWORKS assembly itself is unchanged, so add those mates before exporting again. Verify each hinge axis and limit against hardware before using the model to estimate torque or walking speed.
             </p>
           </div>
           <div class="sim-card">
@@ -558,7 +558,7 @@
           <div class="workflow-step">
             <span class="workflow-step-num">Step 03</span>
             <h3 class="workflow-step-title">Simulate 18-DOF XML</h3>
-            <p>Run <code>smimport('Full_Robot_Assembly.xml')</code> in MATLAB R2025b Simscape Multibody and verify the 18 revolute and 29 6-DOF blocks.</p>
+            <p>Run <code>smimport('Full_Robot_Assembly.xml')</code> in MATLAB R2025b Simscape Multibody and verify the 18 revolute blocks and no 6-DOF blocks.</p>
           </div>
         </div>
 
@@ -590,7 +590,7 @@
           <details class="faq-item">
             <summary class="faq-question">Can MATLAB simulate HexaLoam?</summary>
             <p class="faq-answer">
-              Yes. The repository includes a Simscape Multibody XML export with seven STEP files, a single-leg static study, a gait-trajectory replay and a URDF for <code>importrobot</code>. The Simscape import compiles in MATLAB R2025b but still has 29 extra 6-DOF joints from missing CAD mates (<code>tools/check_cad_mates.py</code> explains them), so use the URDF as the clean 18-joint kinematic model.
+              Yes. The repository includes a Simscape Multibody XML export with seven STEP files, a single-leg static study, a gait-trajectory replay and a URDF for <code>importrobot</code>. The Simscape import compiles and simulates in MATLAB R2025b with 18 revolute joints and no 6-DOF joints; joint axes, limits and dynamics are not yet validated against hardware.
             </p>
           </details>
           <details class="faq-item">

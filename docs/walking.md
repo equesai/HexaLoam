@@ -38,7 +38,7 @@ The animations use a common 5-second cycle for every gait so they can be compare
 
 Each 10-second clip shows two five-second cycles at 24 frames per second. All three use the same prescribed 60 mm stride per cycle, 12 mm/s chassis speed and 22 mm peak foot clearance. The grid spacing is 50 mm. Across all 240 frames per gait, the CAD foot centers moved less than 0.001 mm between consecutive stance samples.
 
-Foot paths and body speed are prescribed, and joint rotations are solved kinematically. The visual reconstruction groups servo cases with their intended chassis or leg segments. Ground contact forces, actuator torque, slip under load and real hardware performance remain open validation questions. The separate Simscape import compiles with 18 revolute and 29 additional 6-DOF joint blocks. [Simulation guide](simulation-guide.md#full-robot-and-agricultural-scene)
+Foot paths and body speed are prescribed, and joint rotations are solved kinematically. The visual reconstruction groups servo cases with their intended chassis or leg segments. Ground contact forces, actuator torque, slip under load and real hardware performance remain open validation questions. The separate Simscape import compiles with 18 revolute joint blocks and no 6-DOF joint blocks. [Simulation guide](simulation-guide.md#full-robot-and-agricultural-scene)
 
 ## Reproduce the videos
 

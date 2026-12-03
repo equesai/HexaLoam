@@ -47,7 +47,7 @@ Budget the camera mass: a Raspberry Pi Camera Module 3 with its bracket is a few
 
 Use this to validate gait, sensing and the inspection route before printing anything.
 
-- **Body and legs.** Simscape Multibody from the CAD export (`simulation/cad-export/`) imports and compiles in MATLAB R2025b, but contains **29 extra 6-DOF joints** from missing CAD mates. Until the mates are fixed, use [`simulation/urdf/hexaloam.urdf`](../simulation/urdf/hexaloam.urdf) with `importrobot` as the clean 18-joint kinematic model. `python tools/check_cad_mates.py simulation/cad-export/Full_Robot_Assembly.xml` explains the extra joints.
+- **Body and legs.** Simscape Multibody from the CAD export (`simulation/cad-export/`) imports and simulates in MATLAB R2025b with 18 revolute joints and no 6-DOF joints. [`simulation/urdf/hexaloam.urdf`](../simulation/urdf/hexaloam.urdf) with `importrobot` is the 18-joint kinematic model with named joints.
 - **Existing scripts.** [`legStaticStudy.m`](../simulation/matlab/legStaticStudy.m) (foot force to joint torque) and [`replay_gait_trajectory.m`](../simulation/matlab/replay_gait_trajectory.m) (gait replay).
 - **Agricultural scene.** MathWorks pairs R2025b with Unreal Engine 5.3 and its Robotics System Toolbox Interface for Unreal Engine Projects. Start from a MathWorks example scene, then build one crop row, one known robot pose and one sensor target ([simulation guide](simulation-guide.md#full-robot-and-agricultural-scene)).
 - **Sensors.** Use the camera and lidar sensor blocks of the Unreal co-simulation (or Simulation 3D blocks) to generate synthetic images and scans, and test the perception pipeline's interfaces. Synthetic leaves are not real disease, so train and evaluate on real photographs.
@@ -75,7 +75,7 @@ The Raspberry Pi controller and quickstart default to tripod; select ripple or w
 ## 8. Limitations
 
 - **No camera mount in the CAD and no plant-vision code** are included. You design and write them.
-- **The Simscape import has 29 extra 6-DOF joints** until the missing CAD mates are added; use the URDF for a clean kinematic model.
+- **Joint axes, limits and dynamics are not validated against hardware**, and the SOLIDWORKS assembly still lacks the mates that were repaired in the exported XML.
 - **URDF and Gazebo/Isaac dynamics are not verified** against the hardware; the URDF is a kinematic model.
 - **Physical validation is pending.** Weight and torque figures are analytical estimates from slicer-reported masses, not bench measurements.
 - **MG996R servos are hobby servos.** Two per joint give 2.157 N.m stall at 6 V, but continuous load, heat, backlash and gear wear matter in the field; the 70 % continuous limit is a design margin, not a guarantee. Rough, wet or muddy ground is not validated.

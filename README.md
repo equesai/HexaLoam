@@ -50,7 +50,7 @@ More views: [CAD gallery](docs/gallery.md).
 | Fully 3D-printable body | Yes: 20 PLA+ pieces from 5 STL designs |
 | Cheap servo motors | Yes: 36 MG996R (2 per joint, 18 joints) |
 | LiDAR already in the body design | Yes: RP-Lidar (2D) mount and cover in the chassis CAD |
-| MATLAB / Simulink simulation files | Yes: Simscape Multibody export, single-leg study, gait replay, URDF (29 extra 6-DOF joints still to be mated, see below) |
+| MATLAB / Simulink simulation files | Yes: Simscape Multibody export, single-leg study, gait replay, URDF (the repaired XML imports with 18 revolute and no 6-DOF joints, see below) |
 | Camera vision for plant defects | Not included: no camera mount or vision code. [Guide to add them](docs/agricultural-plant-inspection.md) |
 | Open license | Yes: [MIT](LICENSE) |
 | Physically validated | Not yet: simulation and analysis only, hardware tests pending |
@@ -106,7 +106,7 @@ HexaLoam shares one canonical 18-joint mapping ([JOINT_MAPPING.md](control/robot
 
 **Is the body fully 3D printable?** The structure is: 5 STL designs make 20 PLA+ pieces (1.306 kg as sliced, supports excluded). Servos, fasteners, electronics and battery are bought parts.
 
-**Can MATLAB simulate it?** Yes. A Simscape Multibody XML export with STEP files, a single-leg static study, a gait-trajectory replay and a URDF for `importrobot` are included. The Simscape import currently has 29 extra 6-DOF joints from missing CAD mates (`tools/check_cad_mates.py` explains them), so use the URDF for a clean 18-joint kinematic model. See the [simulation guide](docs/simulation-guide.md).
+**Can MATLAB simulate it?** Yes. A Simscape Multibody XML export with STEP files, a single-leg static study, a gait-trajectory replay and a URDF for `importrobot` are included. The repaired export imports with 18 revolute joints (six legs of three) and no 6-DOF joints; the URDF gives the same joint count with named joints. See the [simulation guide](docs/simulation-guide.md).
 
 **How is the LiDAR mounted?** The chassis CAD includes an RP-Lidar (2D) model and an editable cover (`LidarCover`). A 2D lidar supports 2D SLAM (for example `slam_toolbox`). "LOAM" in the name is not a claim of 3D LOAM odometry.
 
@@ -155,7 +155,7 @@ The repository includes all dependencies reported for the main robot and leg ass
 
 ## MATLAB and Simscape Multibody analysis
 
-The assembly XML and seven STEP files imported and compiled in **MATLAB R2025b with Simscape Multibody**. The generated model contains **18 Revolute Joint blocks and 29 additional 6-DOF Joint blocks**. Cause: 11 of the 36 servos have no CAD mates and each leg is three unattached islands (`python tools/check_cad_mates.py simulation/cad-export/Full_Robot_Assembly.xml`). Fix: fix each servo case to its carrier part, mate each horn axis to the next link and re-export. Until then use [`simulation/urdf/hexaloam.urdf`](simulation/urdf/hexaloam.urdf) (MATLAB `importrobot`) as the clean 18-joint kinematic model. [CAD export](simulation/cad-export/) · [Import and verification guide](docs/simulation-guide.md#full-robot-and-agricultural-scene)
+The assembly XML and seven STEP files import, compile and simulate in **MATLAB R2025b with Simscape Multibody**. The generated model has **18 Revolute Joint blocks and no 6-DOF Joint blocks**: six legs, each three revolute joints in series from the chassis (18 DOF). The XML was repaired after export by adding weld constraints (`WeldFix_*`) for the 29 groups of parts that had no SOLIDWORKS mates. The SOLIDWORKS assembly itself does not have those mates yet, so a new export from it would need them added first (`python tools/check_cad_mates.py simulation/cad-export/Full_Robot_Assembly.xml --strict` checks this). Joint axes, limits and dynamics are not yet validated against hardware. [`simulation/urdf/hexaloam.urdf`](simulation/urdf/hexaloam.urdf) (MATLAB `importrobot`) is the 18-joint kinematic model with named joints. [CAD export](simulation/cad-export/) · [Import and verification guide](docs/simulation-guide.md#full-robot-and-agricultural-scene)
 
 ## Supporting CAD
 

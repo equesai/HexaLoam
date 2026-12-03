@@ -30,7 +30,7 @@ All official HexaLoam images are CAD renders and simulation animations from the 
 ## Honest limitations
 
 - No camera mount in the CAD and no plant-vision code yet.
-- The Simscape import has 29 extra 6-DOF joints from missing CAD mates; use the URDF as the clean 18-joint kinematic model.
+- The Simscape import (simulation/cad-export/Full_Robot_Assembly.xml, smimport, MATLAB R2025b) has 18 revolute joints and no 6-DOF joints, three joints per leg. The XML was repaired with added weld constraints (the SOLIDWORKS assembly is unchanged); axes, limits and dynamics are not validated against hardware.
 - URDF and Gazebo dynamics are not verified against hardware.
 - Physical bench and field tests are pending; mass and torque figures are analytical estimates.
 - MG996R hobby servos limit continuous load and rough-terrain use.
@@ -55,7 +55,7 @@ Question: Is HexaLoam open source? Answer: Yes, MIT; third-party reference CAD (
 Question: Which CAD? Answer: native SOLIDWORKS parts and assemblies, plus STEP, STL, 3MF and GLB.
 Question: Which servos? Answer: 36 MG996R, 18 joints, two per joint, mirrored.
 Question: Is it fully printable? Answer: the structure is (20 PLA+ pieces); servos, fasteners, electronics and battery are bought.
-Question: Can MATLAB simulate it? Answer: yes (Simscape Multibody XML + STEP, single-leg static study, gait replay, URDF); 29 extra 6-DOF joints remain until CAD mates are added.
+Question: Can MATLAB simulate it? Answer: yes (Simscape Multibody XML + STEP, single-leg static study, gait replay, URDF); the Simscape import has 18 revolute joints and no 6-DOF joints (hardware validation pending).
 Question: How is the LiDAR mounted? Answer: RP-Lidar (2D) model and editable cover in the chassis CAD; 2D SLAM.
 Question: Can I add a camera for plant disease detection? Answer: not out of the box (no camera mount or vision code); the guide covers Raspberry Pi Camera Module 3 or USB camera on the chassis M3 holes, YOLO detection or segmentation, severity by affected area, SLAM-pose geotagging, ROS 2 nodes, and a MATLAB/Simulink digital twin with an Unreal agricultural scene.
 Question: Which controller for a camera? Answer: configuration C or D (Raspberry Pi).

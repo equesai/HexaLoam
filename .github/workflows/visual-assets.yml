@@ -16,8 +16,8 @@ jobs:
         run: python tools/export_visual_meshes.py --check
       - name: Verify the Simscape XML and companion geometry paths
         run: python tools/check_cad_export.py simulation/cad-export/Full_Robot_Assembly.xml
-      - name: Explain the 6-DOF joints (CAD mates, non-strict)
-        run: python tools/check_cad_mates.py simulation/cad-export/Full_Robot_Assembly.xml
+      - name: Fail if any part group would float as a 6-DOF joint
+        run: python tools/check_cad_mates.py simulation/cad-export/Full_Robot_Assembly.xml --strict
   consistency-tests:
     runs-on: ubuntu-latest
     steps:
